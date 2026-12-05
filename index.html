@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aniket Kumar · Software Developer</title>
+  <meta name="description" content="Aniket Kumar, software developer and M.Sc. International Information Systems student at FAU Erlangen-Nürnberg. CI/CD automation, Python, full-stack and low-code development.">
+  <meta property="og:title" content="Aniket Kumar · Software Developer">
+  <meta property="og:description" content="Software developer in Erlangen, Germany: CI/CD automation, Python tooling, full-stack and low-code apps.">
+  <meta property="og:url" content="https://aniketkumar.de/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='30' font-weight='700' fill='white'%3EAK%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --text: #1c1f23;
+      --muted: #5b636d;
+      --line: #e6e3dc;
+      --accent: #0f766e;
+      --accent-soft: #e3f2ef;
+      --radius: 14px;
+      --max: 980px;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111417;
+        --surface: #181c20;
+        --text: #e8eaec;
+        --muted: #9aa3ad;
+        --line: #2a3036;
+        --accent: #3cc4b4;
+        --accent-soft: #15302d;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Nav ---------- */
+    header.nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    header.nav .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .logo { font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+    nav a { color: var(--muted); font-size: 15px; font-weight: 500; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 96px 0 72px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 600; color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .eyebrow::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 22px 0 18px;
+    }
+    .hero h1 .role { display: block; color: var(--muted); font-weight: 600; }
+    .hero p.lead { font-size: 20px; color: var(--muted); max-width: 640px; margin: 0 0 32px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px;
+      font-weight: 600; font-size: 15px;
+      border: 1px solid var(--line);
+      color: var(--text); background: var(--surface);
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #0b1514; } }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      margin-top: 64px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 18px 20px;
+    }
+    .stat b { display: block; font-size: 30px; letter-spacing: -0.02em; line-height: 1.1; }
+    .stat b { white-space: nowrap; }
+    .stat span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+    .section-head .num { font-size: 14px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+    h2 { font-size: 30px; letter-spacing: -0.02em; margin: 0; }
+    h3 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+
+    .about p { max-width: 720px; margin: 0 0 16px; }
+    .about p:last-child { margin-bottom: 0; }
+
+    /* ---------- Experience ---------- */
+    .job {
+      display: grid; grid-template-columns: 200px 1fr; gap: 32px;
+      padding-bottom: 48px;
+    }
+    .job:last-child { padding-bottom: 0; }
+    .job .when { color: var(--muted); font-size: 15px; padding-top: 3px; }
+    .job .when strong { display: block; color: var(--text); font-weight: 600; }
+    .job .org { color: var(--accent); font-weight: 600; margin: 2px 0 18px; }
+    .group { margin-bottom: 22px; }
+    .group:last-child { margin-bottom: 0; }
+    .group h4 {
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin: 0 0 8px;
+    }
+    ul.points { margin: 0; padding-left: 20px; }
+    ul.points li { margin-bottom: 6px; }
+    ul.points li::marker { color: var(--accent); }
+
+    /* ---------- Skills ---------- */
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px 24px;
+    }
+    .card h3 { font-size: 16px; margin-bottom: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .tags li {
+      font-size: 14px; padding: 4px 10px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--line);
+    }
+
+    /* ---------- Education ---------- */
+    .edu { display: grid; gap: 16px; }
+    .edu .card { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; }
+    .edu .meta { color: var(--muted); font-size: 15px; text-align: right; }
+    .edu .degree { color: var(--accent); font-weight: 600; }
+    .edu .course { grid-column: 1 / -1; color: var(--muted); font-size: 15px; margin-top: 10px; }
+
+    /* ---------- Certifications ---------- */
+    .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cert { display: flex; flex-direction: column; gap: 6px; }
+    .cert .issuer { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .cert h3 { font-size: 16px; }
+    .cert p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+    .cert a.verify { font-size: 14px; font-weight: 600; margin-top: 6px; }
+
+    /* ---------- Contact ---------- */
+    .contact { text-align: center; padding: 96px 0; }
+    .contact h2 { font-size: clamp(30px, 5vw, 44px); margin-bottom: 14px; }
+    .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 30px; }
+    .contact .actions { justify-content: center; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0; color: var(--muted); font-size: 14px;
+    }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 820px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .certs { grid-template-columns: repeat(2, 1fr); }
+      .job { grid-template-columns: 1fr; gap: 8px; }
+      .job .when strong { display: inline; margin-right: 8px; }
+    }
+    @media (max-width: 620px) {
+      body { font-size: 16px; }
+      nav ul { display: none; }
+      .hero { padding: 64px 0 56px; }
+      .hero p.lead { font-size: 18px; }
+      .stats { gap: 12px; }
+      .stat { padding: 14px 16px; }
+      .stat b { font-size: 24px; }
+      .skills, .certs { grid-template-columns: 1fr; }
+      .edu .card { grid-template-columns: 1fr; }
+      .edu .meta { text-align: left; }
+      section { padding: 56px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Aniket<span>.</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Erlangen, Germany</span>
+      <h1>Aniket Kumar<span class="role">Software Developer</span></h1>
+      <p class="lead">
+        I automate the work around software: CI/CD pipelines, compliance checks, data exchange and
+        internal tools. Working student at Siemens, studying International Information Systems at FAU Erlangen-Nürnberg.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="https://github.com/4256aniket" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/aniketskumar/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>20+</b><span>services with automated SBOM generation</span></div>
+        <div class="stat"><b>30+</b><span>reusable CI/CD template modules</span></div>
+        <div class="stat"><b>16</b><span>container images kept patched automatically</span></div>
+        <div class="stat"><b>&lt;10 min</b><span>compliance review per release</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="section-head"><span class="num">01</span><h2>About</h2></div>
+      <p>
+        I'm a master's student in International Information Systems at Friedrich-Alexander-Universität
+        Erlangen-Nürnberg, with a background in Electronics &amp; Communication Engineering from Netaji Subhas
+        University of Technology, New Delhi.
+      </p>
+      <p>
+        At Siemens I work across DevOps, data and application development: making open-source compliance
+        automatic, keeping container images secure, publishing Python tooling that runs on Kubernetes, and
+        building enterprise apps end to end, from Figma prototypes to production.
+      </p>
+      <p>
+        My coursework focuses on machine learning, deep learning, pattern recognition and knowledge discovery
+        in databases, and I'm especially interested in applying ML to real engineering and operational data.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><span class="num">02</span><h2>Experience</h2></div>
+
+      <article class="job">
+        <div class="when"><strong>Mar 2025 – Present</strong>Erlangen, Germany</div>
+        <div>
+          <h3>Software Developer, Working Student</h3>
+          <div class="org">Siemens AG</div>
+
+          <div class="group">
+            <h4>DevOps &amp; compliance</h4>
+            <ul class="points">
+              <li>Automated SBOM generation in GitLab CI across 20+ services in Python, Node.js, Go and .NET, cutting manual compliance review to under 10 minutes per release.</li>
+              <li>Defined and documented an OSS clearing workflow adopted by 15+ developers, standardizing how open-source dependencies are reviewed and approved.</li>
+              <li>Streamlined maintenance of 16 container base images with weekly vulnerability scans, Renovate-based dependency updates and automatic tagging.</li>
+              <li>Refactored shared CI/CD pipeline templates into 30+ logically grouped, ready-to-use modules, reducing duplication across projects.</li>
+            </ul>
+          </div>
+
+          <div class="group">
+            <h4>Data automation</h4>
+            <ul class="points">
+              <li>Developed and published a Python library for automated data exchange with an external API, running as a daily scheduled job via Argo Workflows on Kubernetes and replacing manual uploads.</li>
+              <li>Administered a spare-parts application for 20+ client employees, maintaining data integrity, provisioning accounts and analysing data in Python and Excel for operational reporting.</li>
+            </ul>
+          </div>
+
+          <div class="group">
+            <h4>Enterprise applications</h4>
+            <ul class="points">
+              <li>Delivered a full-stack enterprise ROI Calculator in Mendix Studio Pro to replace a manual Excel process, covering domain modelling, 15+ microflows, database architecture and 2 system integrations.</li>
+              <li>Turned stakeholder requirements into Figma prototypes and 5+ production features, with dual authentication (Azure AD SSO for employees, Auth0 for external users), and owned deployment, scaling and monitoring across staging and production.</li>
+              <li>Prototyped a spare-parts inventory system in MS Power Apps and evaluated 4+ vendor solutions to drive a build-vs-buy decision.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="when"><strong>Jun 2023 – Jul 2023</strong>New Delhi, India</div>
+        <div>
+          <h3>Full Stack Developer, Intern</h3>
+          <div class="org">Sinc Grid LLC</div>
+          <ul class="points">
+            <li>Developed 10+ responsive React UI components, improving navigation and accessibility across 4 core user flows.</li>
+            <li>Integrated the Google Sheets API for real-time storage and retrieval of data from 8 sensors, updating every 10 seconds across 3 data streams.</li>
+            <li>Designed and deployed a security-first registration system with 6+ validation rules, onboarding 50+ users during the prototype phase.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><span class="num">03</span><h2>Skills</h2></div>
+      <div class="skills">
+        <div class="card">
+          <h3>Programming</h3>
+          <ul class="tags"><li>Python</li><li>JavaScript</li><li>SQL</li><li>C++</li><li>Unix Shell</li></ul>
+        </div>
+        <div class="card">
+          <h3>Web &amp; APIs</h3>
+          <ul class="tags"><li>React</li><li>Node.js</li><li>FastAPI</li><li>REST APIs</li><li>Tailwind CSS</li><li>HTML5</li></ul>
+        </div>
+        <div class="card">
+          <h3>DevOps &amp; Cloud</h3>
+          <ul class="tags"><li>Docker</li><li>Kubernetes</li><li>Argo Workflows</li><li>GitLab CI/CD</li><li>Renovate</li><li>AWS</li><li>Git</li></ul>
+        </div>
+        <div class="card">
+          <h3>Data &amp; Machine Learning</h3>
+          <ul class="tags"><li>Pandas</li><li>NumPy</li><li>scikit-learn</li><li>PyTorch</li><li>Matplotlib</li><li>Seaborn</li><li>Excel</li></ul>
+        </div>
+        <div class="card">
+          <h3>Low-code &amp; Design</h3>
+          <ul class="tags"><li>Mendix</li><li>MS Power Apps</li><li>Figma</li><li>MS Office</li></ul>
+        </div>
+        <div class="card">
+          <h3>Languages</h3>
+          <ul class="tags"><li>English · C1</li><li>German · B1</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><span class="num">04</span><h2>Education</h2></div>
+      <div class="edu">
+        <div class="card">
+          <h3>Friedrich-Alexander-Universität Erlangen-Nürnberg</h3>
+          <div class="meta">Oct 2024 – Present</div>
+          <div class="degree">M.Sc. International Information Systems</div>
+          <div class="meta">Erlangen, Germany</div>
+          <div class="course">Machine Learning · Deep Learning · Pattern Recognition · Knowledge Discovery in Databases · People Analytics · eHRM · Process-Oriented Information Systems</div>
+        </div>
+        <div class="card">
+          <h3>Netaji Subhas University of Technology</h3>
+          <div class="meta">Dec 2020 – May 2024</div>
+          <div class="degree">B.Tech, Electronics &amp; Communication Engineering (IoT)</div>
+          <div class="meta">New Delhi, India</div>
+          <div class="course">Data Structures &amp; Algorithms · Database Management Systems · Computer Networks · Operating Systems · Computer Programming · Machine Learning</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CERTIFICATIONS ================= -->
+  <section id="certifications">
+    <div class="wrap">
+      <div class="section-head"><span class="num">05</span><h2>Certifications</h2></div>
+      <div class="certs">
+        <div class="card cert">
+          <span class="issuer">Mendix</span>
+          <h3>Rapid Developer</h3>
+          <p>Low-code application development on the Mendix platform.</p>
+          <a class="verify" href="https://drive.google.com/file/d/18LiVkQrOpqN2a8eXDQVcV58bLJk0eTBn/view?usp=sharing" target="_blank" rel="noopener">View certificate →</a>
+        </div>
+        <div class="card cert">
+          <span class="issuer">Meta · Coursera</span>
+          <h3>Front-End Developer</h3>
+          <p>Dynamic, responsive web applications with React.js.</p>
+          <a class="verify" href="https://www.coursera.org/account/accomplishments/professional-cert/SWKJ8NHWMCCV" target="_blank" rel="noopener">View certificate →</a>
+        </div>
+        <div class="card cert">
+          <span class="issuer">IBM · Coursera</span>
+          <h3>Data Science Professional Certificate</h3>
+          <p>Data analysis, machine learning and data visualisation.</p>
+          <a class="verify" href="https://www.coursera.org/account/accomplishments/professional-cert/F3I7GAH2JBBG" target="_blank" rel="noopener">View certificate →</a>
+        </div>
+        <div class="card cert">
+          <span class="issuer">DeepLearning.AI · Stanford</span>
+          <h3>Machine Learning Specialization</h3>
+          <p>Supervised, unsupervised and deep learning techniques.</p>
+          <a class="verify" href="https://www.coursera.org/account/accomplishments/specialization/CRUCB7XWJ2L2" target="_blank" rel="noopener">View certificate →</a>
+        </div>
+        <div class="card cert">
+          <span class="issuer">DeepLearning.AI</span>
+          <h3>Mathematics for ML &amp; Data Science</h3>
+          <p>Linear algebra, calculus, probability and statistics.</p>
+          <a class="verify" href="https://www.coursera.org/account/accomplishments/specialization/8UJ6PXEKHCQ9" target="_blank" rel="noopener">View certificate →</a>
+        </div>
+        <div class="card cert">
+          <span class="issuer">Udemy</span>
+          <h3>Data Analysis with Pandas &amp; Python</h3>
+          <p>Python-based data analysis with Pandas.</p>
+          <a class="verify" href="https://www.udemy.com/certificate/UC-8336870b-6936-44f9-80ae-0e845a53c7ec/" target="_blank" rel="noopener">View certificate →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let's talk</h2>
+      <p>Open to working-student roles, master's thesis opportunities and conversations about automation, DevOps and machine learning.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:4256aniket@gmail.com">4256aniket@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/aniketskumar/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/4256aniket" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aniket Kumar</span>
+    <span>Erlangen, Germany</span>
+  </div>
+</footer>
+
+</body>
+</html>
