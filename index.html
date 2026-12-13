@@ -9,23 +9,23 @@
   <meta property="og:description" content="DevOps engineer in Erlangen, Germany: CI/CD automation, SBOM compliance, container security and Python tooling on Kubernetes.">
   <meta property="og:url" content="https://aniketkumar.de/">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#26282b">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2326282b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='800' fill='%2333c3e6'%3EAK%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0f1f10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230f1f10'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='800' fill='%23c6f19d'%3EAK%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/montserrat-800.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* Montserrat latin subset, self-hosted (no request to Google) */
     @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-700.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
     @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
     :root {
-      --bg: #26282b;
-      --band: #1d1f21;
-      --surface: #2e3135;
-      --line: #3b3f44;
-      --text: #eceef0;
-      --muted: #a8afb7;
-      --accent: #33c3e6;
-      --on-accent: #08171c;
-      --ok: #3ecf8e;
+      --bg: #0f1f10;
+      --band: #0a160b;
+      --surface: #162a17;
+      --line: #284329;
+      --text: #f1f5ec;
+      --muted: #aebcaa;
+      --accent: #c6f19d;
+      --on-accent: #0f1f10;
+      --ok: #c6f19d;
       --tile: #f2f4f5;
       --radius: 4px;
       --max: 1120px;
@@ -85,7 +85,7 @@
     .btn:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
     .btn:active { transform: translateY(0) scale(.97); transition-duration: .08s; }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-    .btn.primary:hover { background: #5dd3ef; border-color: #5dd3ef; color: var(--on-accent); }
+    .btn.primary:hover { background: #dcf8c0; border-color: #dcf8c0; color: var(--on-accent); }
 
     /* ---------- Section scaffolding ---------- */
     section { padding: 112px 0; }
@@ -109,7 +109,7 @@
     .hero {
       text-align: center; padding: 120px 0 128px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgb(51 195 230 / .10), transparent 60%),
+        radial-gradient(ellipse at 50% 0%, rgb(198 241 157 / .08), transparent 60%),
         radial-gradient(circle, var(--line) 1px, transparent 1.5px) 0 0 / 28px 28px;
       border-bottom: 1px solid var(--line);
     }
@@ -118,7 +118,7 @@
       display: grid; place-items: center;
       font-family: var(--head); font-size: 40px; font-weight: 800; color: var(--accent);
       background: var(--surface); border: 3px solid var(--accent);
-      box-shadow: 0 0 0 10px rgb(51 195 230 / .08);
+      box-shadow: 0 0 0 10px rgb(198 241 157 / .08);
     }
     .hello { font-family: var(--head); font-weight: 700; font-size: 18px; margin: 0; }
     .hero h1 { font-size: clamp(44px, 8vw, 84px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin: 6px 0 22px; }
